@@ -1,0 +1,59 @@
+import java.util.*;
+
+public class RodCuttingDP {
+
+    // Maximum revenue for rod length n
+    static int rodCutting(int[] price, int n) {
+
+        int[] dp = new int[n + 1];
+        int[] cut = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+
+            int best = -1;
+            int bestCut = -1;
+
+            for (int k = 1; k <= i; k++) {
+
+                int candidate = price[k] + dp[i - k];
+
+                if (candidate > best) {
+                    best = candidate;
+                    bestCut = k;
+                }
+            }
+
+            dp[i] = best;
+            cut[i] = bestCut;
+        }
+
+        System.out.println("Maximum Revenue = " + dp[n]);
+
+        System.out.print("Optimal Cuts: ");
+        List<Integer> cuts = reconstructCuts(cut, n);
+        System.out.println(cuts);
+
+        return dp[n];
+    }
+
+    // Reconstruct optimal cut sequence
+    static List<Integer> reconstructCuts(int[] cut, int n) {
+
+        List<Integer> cuts = new ArrayList<>();
+
+        while (n > 0) {
+            cuts.add(cut[n]);
+            n -= cut[n];
+        }
+
+        return cuts;
+    }
+
+    public static void main(String[] args) {
+
+        int[] price = {0, 1, 5, 8, 9, 10, 17, 17, 20, 24, 30};
+        int n = 10;
+
+        rodCutting(price, n);
+    }
+}
